@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/*
+ * Vintage Love — tokens tomados del packaging: rosa crema, carbón y bordó.
+ */
+:root {
+  --ivory: #f5f1ee;
+  --warm-white: #fcf9f7;
+  --sand: #f4e3da;
+  --beige: #eacdc0;
+  --taupe: #a9867c;
+  --charcoal: #363233;
+  --espresso: #4a1719;
+  --hero-wall: #f4e3da;
+  --muted: #73605b;
+  --line: #ecddd6;
+  --stripe: #48474a;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-warm-white: var(--warm-white);
+  --color-sand: var(--sand);
+  --color-beige: var(--beige);
+  --color-taupe: var(--taupe);
+  --color-charcoal: var(--charcoal);
+  --color-espresso: var(--espresso);
+  --color-hero-wall: var(--hero-wall);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-serif: var(--font-display), "Times New Roman", serif;
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-script: var(--font-hand), cursive;
+  --ease-out-expo: var(--ease-out);
+  --breakpoint-xs: 26rem;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--warm-white);
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--beige);
+  color: var(--espresso);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--charcoal);
+  outline-offset: 3px;
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--charcoal);
+}
+
+* {
+  scrollbar-color: var(--beige) transparent;
+  scrollbar-width: thin;
+}
+
+.font-serif {
+  font-feature-settings: "liga", "kern";
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Uppercase micro label used for buttons and small UI copy */
+.label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Animated underline for nav and text links */
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.45s var(--ease-out);
+  padding-bottom: 2px;
+}
+.link-underline:hover,
+.link-underline:focus-visible,
+.link-underline[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Rayas verticales de la bolsa de la marca */
+.stripes {
+  background-image: repeating-linear-gradient(90deg, var(--stripe) 0 18px, var(--sand) 18px 46px);
+}
